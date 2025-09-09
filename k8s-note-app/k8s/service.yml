@@ -1,0 +1,13 @@
+# k8s/backend-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: note-backend
+  namespace: note-app
+spec:
+  selector:
+    app: note-backend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5000

@@ -1,0 +1,25 @@
+# k8s/pvc-pv.yaml
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: note-pv
+  namespace: note-app
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /tmp/note-data
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: note-pvc
+  namespace: note-app
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
